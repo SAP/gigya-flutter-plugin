@@ -37,6 +37,10 @@ build/
 example/.flutter-plugins
 example/.flutter-plugins-dependencies
 
+# Internal session / planning docs (not for public repo)
+CLAUDE.md
+docs/
+
 
 
 
