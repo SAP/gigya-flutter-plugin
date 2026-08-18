@@ -3,8 +3,8 @@ version '1.0.1'
 
 buildscript {
     ext {
-        kotlin_version = '1.8.0'
-        gradle_version = '7.4.2'
+        kotlin_version = '2.0.21'
+        gradle_version = '8.3.2'
     }
 
     repositories {
@@ -32,16 +32,16 @@ apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 
 android {
-    compileSdkVersion 33
+    compileSdkVersion 35
     namespace 'com.sap.gigya_flutter_plugin'
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = '1.8'
+        jvmTarget = '17'
     }
 
     sourceSets {
