@@ -1,3 +1,5 @@
+import Flutter
+import UIKit
 import Gigya
 import GigyaAuth
 /**
