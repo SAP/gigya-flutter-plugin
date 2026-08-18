@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
+import androidx.fragment.app.FragmentActivity
 import com.gigya.android.sdk.*
 import com.gigya.android.sdk.account.models.GigyaAccount
 import com.gigya.android.sdk.api.GigyaApiResponse
@@ -68,7 +69,7 @@ class GigyaSDKWrapper<T : GigyaAccount>(application: Application, accountObj: Cl
 
     private var resolverHelper: ResolverHelper = ResolverHelper()
 
-    private var activity: Activity? = null
+    private var activity: FragmentActivity? = null
 
     /**
      * Result needs to be tracked to avoid sending data over a closed method channnel.
@@ -100,7 +101,7 @@ class GigyaSDKWrapper<T : GigyaAccount>(application: Application, accountObj: Cl
     }
 
     fun setActivity(activity: Activity?) {
-        this.activity = activity
+        this.activity = activity as? FragmentActivity
 
         // Set Passkey provider with weak reference to avoid memory leaks.
         sdk.setPasskeyAuthenticatorProvider(
