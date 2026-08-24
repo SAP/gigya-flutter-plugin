@@ -1,15 +1,16 @@
 # Flutter plug-in for SAP Customer Data Cloud
 [![REUSE status](https://api.reuse.software/badge/github.com/SAP/gigya-flutter-plugin)](https://api.reuse.software/info/github.com/SAP/gigya-flutter-plugin)
 
-
 A [Flutter](https://flutter.dev) plugin for interfacing Gigya's native SDKs into a Flutter application using [Dart](https://dart.dev).
 
 ## Description
-A flutter plugin that provides an interface for the Gigya API.
+A Flutter plugin that provides an interface for the Gigya API.
 
 ## Requirements
-Android SDK support requires SDK 14 and above.
-Requires iOS version 13+.
+- Android: minimum SDK 23
+- iOS: version 13+
+- Flutter: 3.3.0+
+- Dart: 3.5.0+
 
 ## Download and Installation
 Add the Flutter plugin to your **pubspec.yaml** project configuration file.
@@ -21,7 +22,7 @@ Add the Flutter plugin to your **pubspec.yaml** project configuration file.
 [Configure](https://sap.github.io/gigya-android-sdk/sdk-core/#153023-cdp-package-configuration) the basic elements needed for integrating the Android SDK.
 
 If you need a custom scheme (**Optional**):
-```
+```kotlin
 class MyApplication : FlutterApplication() {
 
     override fun onCreate() {
@@ -32,6 +33,16 @@ class MyApplication : FlutterApplication() {
 ```
 
 ### iOS setup
+
+#### Swift Package Manager (recommended)
+
+This plugin uses Swift Package Manager. Enable SPM in your Flutter project if you haven't already:
+
+```bash
+flutter config --enable-swift-package-manager
+```
+
+Then run `flutter pub get`. Flutter will automatically resolve the plugin via SPM — no additional steps required.
 
 Navigate to **\<your project root\>/ios/Runner/AppDelegate.swift** and add the following:
 
@@ -45,24 +56,27 @@ import Gigya
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-
-    // Copy this code to you Android app.
-    //
     GeneratedPluginRegistrant.register(with: self)
-    SwiftGigyaFlutterPlugin.register(accountSchema: UserHost.self)
-
+    SwiftGigyaFlutterPlugin.register(accountSchema: GigyaAccount.self)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }
 ```
 
-**Important**:
-Make sure you have [configured](https://sap.github.io/gigya-swift-sdk/GigyaSwift/#integrating-using-swift-package-manager) your *info.plist* file accordingly.
+**Important**: Make sure you have [configured](https://sap.github.io/gigya-swift-sdk/GigyaSwift/#integrating-using-swift-package-manager) your *Info.plist* file accordingly.
+
+#### CocoaPods (legacy — migration recommended)
+
+CocoaPods is still supported for existing projects. To migrate to SPM:
+
+1. Run `flutter config --enable-swift-package-manager`
+2. Remove the `gigya_flutter_plugin` pod entry from your `Podfile` (Flutter will resolve it via SPM automatically)
+3. Run `pod install` then `flutter pub get`
 
 ## Sending a simple request
 
 Sending a request is available using the Flutter plugin's **send** method.
-```
+```dart
 GigyaSdk.instance.send('REQUEST-ENDPOINT', {PARAMETER-MAP}).then((result) {
       debugPrint(json.encode(result));
     }).catchError((error) {
@@ -78,7 +92,7 @@ The Flutter plugin provides an interface to these core SDK business APIs:
 - login
 - register
 - getAccount
-- getAccount
+- setAccount
 - isLoggedIn
 - logOut
 - addConnection
@@ -108,11 +122,7 @@ Supported social login providers:
 
 ## Embedded social providers
 
-#### Android v7 upgrade
-Plugin version 1.2.0+ will depend on Android SDK core v7.
-Please view the changes required to be made to yours application the Android code documentation for updating to external providers usage.
-
-Specific social providers (currently Facebook and Google) require additional setup. This due to the their requirement for specific (embedded) SDKs.
+Specific social providers (currently Facebook and Google) require additional setup due to their requirement for specific embedded SDKs.
 ```
 Note: Examples for both Facebook & Google are implemented in the example application in the Github code repository for this project.
 ```
@@ -122,11 +132,11 @@ Note: Examples for both Facebook & Google are implemented in the example applica
 Follow the core SDK documentation and instructions for configuring the Facebook login:
 
 - [Android documentation](https://sap.github.io/gigya-android-sdk/sdk-core/#facebook)
-- [iOS documentation](https://sap.github.io/gigya-android-sdk/sdk-core/#facebook)
+- [iOS documentation](https://sap.github.io/gigya-swift-sdk/GigyaSwift/#facebook)
 
 iOS: In addition, add the following to your Runner's **AppDelegate.swift** file:
 ```swift
-Gigya.sharedInstance(UserHost.self).registerSocialProvider(of: .facebook, wrapper: FacebookWrapper())
+Gigya.sharedInstance(GigyaAccount.self).registerSocialProvider(of: .facebook, wrapper: FacebookWrapper())
 ```
 
 ### Google
@@ -138,19 +148,19 @@ Follow the core SDK documentation and instructions for setting Google login.
 
 **iOS**: In addition, add the following to your Runner's **AppDelegate.swift** file:
 ```swift
-Gigya.sharedInstance(UserHost.self).registerSocialProvider(of: .google, wrapper: GoogleWrapper())
+Gigya.sharedInstance(GigyaAccount.self).registerSocialProvider(of: .google, wrapper: GoogleWrapper())
 ```
 
 ### LINE
 
-In order to provider support for LINE provider, please follow the core SDK documentation.
+In order to provide support for LINE provider, please follow the core SDK documentation.
 
 - [Android documentation](https://sap.github.io/gigya-android-sdk/sdk-core/#line)
 - [iOS documentation](https://sap.github.io/gigya-swift-sdk/GigyaSwift/#line)
 
 ### WeChat
 
-In order to provider support for WeChat provider, please follow the core SDK documentation.
+In order to provide support for WeChat provider, please follow the core SDK documentation.
 
 - [Android documentation](https://sap.github.io/gigya-android-sdk/sdk-core/#wechat)
 - [iOS documentation](https://sap.github.io/gigya-swift-sdk/GigyaSwift/#wechat)
@@ -159,7 +169,7 @@ In order to provider support for WeChat provider, please follow the core SDK doc
 ## Using screen-sets
 
 The plugin supports the use of Web screen-sets using the following:
-```
+```dart
 GigyaSdk.instance.showScreenSet("Default-RegistrationLogin", (event, map) {
           debugPrint('Screen set event received: $event');
           debugPrint('Screen set event data received: $map');
@@ -193,10 +203,11 @@ Please make sure you are using native implementations:
 1. The device has a passcode.
 2. The device has TouchID/FaceID.
 
-**FaceID
+**FaceID**:
 To use FaceID in a compatible device, you must include the following key in your Info.plist file:
 
-**NSFaceIDUsageDescription = (String) "Your own message "**.
+**NSFaceIDUsageDescription = (String) "Your own message"**.
+
 If you also want to set a custom text in the Touch ID prompt, you can include the following key:
 
 **GigyaTouchIDMessage = (String) "Your custom message" (Default = "Please authenticate to continue").**
@@ -205,10 +216,10 @@ If you also want to set a custom text in the Touch ID prompt, you can include th
 
 1. The device has a fingerprint sensor.
 2. At least 1 fingerprint is already registered on the device.
-3. Appropriate permissions are already requested in the library manifest: android.permission.USE _FINGERPRINT android.permission. USE _BIOMETRIC.
+3. Appropriate permissions are already requested in the library manifest: android.permission.USE_FINGERPRINT android.permission.USE_BIOMETRIC.
 
 **Declaring the prompt display**
-Android’s biometric authentication uses a prompt display. You can customize the text displayed by declaring your own ***BiometricPromptInfo*** object.
+Android's biometric authentication uses a prompt display. You can customize the text displayed by declaring your own ***BiometricPromptInfo*** object.
 
 In your application class (after launching the SDK), you can add the following:
 ```dart
@@ -219,7 +230,6 @@ await widget.sdk.biometricService.optIn(
     'description': 'SampleDescription',
   },
 );
-
 ```
 
 If no prompt info is specified, the prompt window uses default English texts:
@@ -246,13 +256,13 @@ Documentation:
 Note: Implement the necessary steps described for each platform before initiating the SSO request.
 ```
 To initiate the SSO request flow, run the following snippet.
-```
- GigyaSdk.instance.sso().then((result) {
- // Handle result here.
- setState(() { });
- }).catchError((error) {
-// Handle error here.
- });
+```dart
+GigyaSdk.instance.sso().then((result) {
+  // Handle result here.
+  setState(() { });
+}).catchError((error) {
+  // Handle error here.
+});
 ```
 
 **Note:**
@@ -265,7 +275,7 @@ Applications (mobile/web) within the same site group are now able to share a ses
 
 Follow these steps to allow session exchange:
 
-1. Use the “getAuthCode” interface. This call will provide you with the required code that the web page will require for the exchange.
+1. Use the "getAuthCode" interface. This call will provide you with the required code that the web page will require for the exchange.
 ```dart
 final String? result = await widget.sdk.getAuthCode();
 ```
@@ -284,7 +294,6 @@ FIDO is a passwordless authentication method that allows password-only logins to
 Our SDK provides an interface to register a passkey, login, and revoke passkeys created using FIDO/Passkeys, backed by our WebAuthn service.
 
 Please follow the platform implementation guides:
-* Android solution has been updated to use both FIDO & passkeys
 
 - [Swift](https://sap.github.io/gigya-swift-sdk/GigyaSwift/#fidowebauthn-authentication)
 - [Android](https://sap.github.io/gigya-android-sdk/sdk-core/#fidowebauthn-authentication)
@@ -296,44 +305,44 @@ extends the *FlutterFragmentActivity* class and not *FlutterActivity* class.
 **Usage example**
 ### LOGIN:
 Login with a FIDO key on Android & a passkey on iOS:
-```
+```dart
 final Map<String, dynamic> result =
-                  await widget.sdk.webAuthenticationService.login();
+                await widget.sdk.webAuthenticationService.login();
 ```
 
 Login with a passkey on both Android & iOS:
-```
+```dart
 final Map<String, dynamic> result =
-                  await widget.sdk.webAuthenticationService.passkeyLogin();
+                await widget.sdk.webAuthenticationService.passkeyLogin();
 ```
 
 ### REGISTER:
 Register a new FIDO key on Android & a passkey on iOS:
-```
+```dart
 final Map<String, dynamic> result =
               await widget.sdk.webAuthenticationService.register();
 ```
 
 Register a new Passkey on both Android & iOS:
-```
+```dart
 final Map<String, dynamic> result =
               await widget.sdk.webAuthenticationService.passkeyRegister();
 ```
 
 ### REVOKE:
-Revoke an existing FIDO key on Android and all passkeys on iOS
-```
+Revoke an existing FIDO key on Android and all passkeys on iOS:
+```dart
 final Map<String, dynamic> result =
               await widget.sdk.webAuthenticationService.revoke();
 ```
 
-Revoke a specific passkey on both Android & iOS.
-```
- final Map<String, dynamic> result =
+Revoke a specific passkey on both Android & iOS:
+```dart
+final Map<String, dynamic> result =
               await widget.sdk.webAuthenticationService.passkeyRevoke('KEY TO REVOKE');
 ```
-***Note:*** *The key to revoke can be obtained from the new passkeyGetCredentials method available.
-```
+***Note:*** *The key to revoke can be obtained from the passkeyGetCredentials method:*
+```dart
 final Map<String, dynamic> result =
               await widget.sdk.webAuthenticationService.passkeyGetCredentials();
 ```
@@ -346,7 +355,7 @@ Note: An SMS provider configuration setup is required for the partner.
 **Usage example**
 
 1. Begin the phone authentication flow by providing the phone number:
-```
+```dart
 GigyaSdk.instance.otp.login(phone).then((resolver) {
       // Code is sent. A resolver object is available for code verification
     }).catchError((error) {
@@ -354,7 +363,7 @@ GigyaSdk.instance.otp.login(phone).then((resolver) {
     });
 ```
 2. Verify the SMS code using the "resolver" object obtained in the previous step.
-```
+```dart
 resolver.verify(code).then((res) {
     // Parse account information.
     final Account account = Account.fromJson(res);
@@ -367,7 +376,7 @@ Please read about [Additional information & limitations](https://help.sap.com/do
 
 ## Resolving interruptions
 
-Much like the our core SDKs, resolving interruptions is available using the Flutter plugin.
+Much like the core SDKs, resolving interruptions is available using the Flutter plugin.
 
 We currently support the following interruptions:
 * pendingRegistration using the *PendingRegistrationResolver* class.
@@ -375,7 +384,7 @@ We currently support the following interruptions:
 * conflictingAccounts using the *LinkAccountResolver* class.
 
 For example, to resolve **conflictingAccounts** interruptions, use the following code:
-```
+```dart
 GigyaSdk.instance.login(loginId, password).then((result) {
       debugPrint(json.encode(result));
       final response = Account.fromJson(result);
@@ -397,7 +406,7 @@ Once you reference your resolver object obtained in your interruption code, crea
 required (for details see the example application in this Github project repository) and use the required "resolve" method.
 
 Example of resolving link to site when trying to link a new social account to a site account:
-```
+```dart
 final String password = _linkPasswordController.text.trim();
 resolver.linkToSite(loginId, password).then((res) {
      final Account account = Account.fromJson(res);
@@ -415,9 +424,6 @@ None
 ## Contributing
 Via pull request to this repository.
 Please read CONTRIBUTING file for guidelines.
-
-## To-Do (upcoming changes)
-None
 
 ## Licensing
 Please see our [LICENSE](https://github.com/SAP/gigya-flutter-plugin/blob/main/LICENSES/Apache-2.0.txt) for copyright and license information.
