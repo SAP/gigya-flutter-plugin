@@ -175,12 +175,21 @@ GigyaSdk.instance.showScreenSet("Default-RegistrationLogin", (event, map) {
           debugPrint('Screen set event data received: $map');
 });
 ```
-An optional {parameters} map is available in the GigyaSdk.instance.showScreenSet interface, enabling you to add parameters in the function interface.
+An optional `parameters` map is available in the `showScreenSet` interface, enabling you to add parameters in the function interface.
 
 As with the core SDKs, the Flutter plugin provides a streaming channel that will stream the Screen-Sets event name and event data map. The payload will contain:
 
 - event - actual event name.
 - map - event data map.
+
+### WebView debugging
+
+When running a **debug build**, the plugin automatically enables WebView debugging for screen-sets on both platforms:
+
+- **Android** — calls `WebView.setWebContentsDebuggingEnabled(true)`, allowing Chrome DevTools (`chrome://inspect`) to attach to the screen-set WebView.
+- **iOS** — enables `GigyaLogger` debug mode, surfacing verbose SDK logs in the Xcode console.
+
+No configuration is required. Debugging is never enabled in release builds.
 
 ## Biometric support
 
