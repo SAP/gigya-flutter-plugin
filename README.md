@@ -71,7 +71,9 @@ CocoaPods is still supported for existing projects. To migrate to SPM:
 
 1. Run `flutter config --enable-swift-package-manager`
 2. Remove the `gigya_flutter_plugin` pod entry from your `Podfile` (Flutter will resolve it via SPM automatically)
-3. Run `pod install` then `flutter pub get`
+3. Run `flutter pub get`
+
+If your project has other CocoaPods dependencies, `flutter run` will handle `pod install` automatically — no need to run it manually.
 
 ## Sending a simple request
 
