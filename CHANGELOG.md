@@ -5,6 +5,8 @@
 * Android: Updated AGP to 8.3.2, Kotlin to 2.0.21, compileSdk/targetSdk to 35.
 * Android: Pinned native SDK dependencies to exact versions (sdk-core 7.4.1, sdk-auth 2.2.0, sdk-bio 2.2.0).
 * Updated minimum Dart SDK to 3.5.0 and flutter_lints to 5.0.0.
+* Enable ScreenSet WebView debugging automatically in debug builds (Android + iOS).
+* Example app: fix screenset name typo.
 
 **Migration note for iOS (CocoaPods users):**
 To use SPM (recommended), run `flutter config --enable-swift-package-manager`, remove the `gigya_flutter_plugin` pod entry from your `Podfile`, then run `pod install` and `flutter pub get`. CocoaPods continues to work without any changes if you prefer to migrate later.
