@@ -6,6 +6,7 @@
 * Android: Pinned native SDK dependencies to exact versions (sdk-core 7.4.1, sdk-auth 2.2.0, sdk-bio 2.2.0).
 * Updated minimum Dart SDK to 3.5.0 and flutter_lints to 5.0.0.
 * Enable ScreenSet WebView debugging automatically in debug builds (Android + iOS).
+* Updated minimum iOS deployment target to 15.0.
 * Example app: fix screenset name typo.
 
 **Migration note for iOS (CocoaPods users):**

@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "gigya_flutter_plugin",
     platforms: [
-        .iOS("13.0")
+        .iOS("15.0")
     ],
     products: [
         .library(name: "gigya-flutter-plugin", targets: ["gigya_flutter_plugin"])
