@@ -5,6 +5,7 @@
 * iOS: Updated Swift SDK to 1.8.8. If you use custom base URLs, add them to your site's Trusted Domains in the SAP CDC console.
 * Android: Updated AGP to 8.3.2, Kotlin to 2.0.21, compileSdk/targetSdk to 35.
 * Android: Updated native SDK dependencies (sdk-core 7.5.0, sdk-auth 2.2.0, sdk-bio 2.2.0).
+* Android: Fix wrong type casting in cancellation error.
 * Updated minimum Dart SDK to 3.5.0 and flutter_lints to 5.0.0.
 * Enable ScreenSet WebView debugging automatically in debug builds (Android + iOS).
 * Updated minimum iOS deployment target to 15.0.
