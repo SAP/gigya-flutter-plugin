@@ -2,8 +2,9 @@
 1.0.15
 * iOS: Migrated iOS layer from CocoaPods to Swift Package Manager (SPM). The plugin now resolves the native Gigya SDK via SPM (`gigya-swift-sdk` 1.8.5+).
 * iOS: CocoaPods is still supported for existing projects (stub podspec retained). New projects should use SPM. See the README for migration instructions.
+* iOS: Updated Swift SDK to 1.8.8. If you use custom base URLs, add them to your site's Trusted Domains in the SAP CDC console.
 * Android: Updated AGP to 8.3.2, Kotlin to 2.0.21, compileSdk/targetSdk to 35.
-* Android: Pinned native SDK dependencies to exact versions (sdk-core 7.4.1, sdk-auth 2.2.0, sdk-bio 2.2.0).
+* Android: Updated native SDK dependencies (sdk-core 7.5.0, sdk-auth 2.2.0, sdk-bio 2.2.0).
 * Updated minimum Dart SDK to 3.5.0 and flutter_lints to 5.0.0.
 * Enable ScreenSet WebView debugging automatically in debug builds (Android + iOS).
 * Updated minimum iOS deployment target to 15.0.

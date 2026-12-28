@@ -60,7 +60,7 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
     
     // Gigya SDK core implementation.
-    api 'com.sap.oss.gigya-android-sdk:sdk-core:7.4.1'
+    api 'com.sap.oss.gigya-android-sdk:sdk-core:7.5.0'
     api 'com.sap.oss.gigya-android-sdk:sdk-auth:2.2.0'
     api 'com.sap.oss.gigya-android-sdk:sdk-bio:2.2.0'
 
