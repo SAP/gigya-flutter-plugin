@@ -1,3 +1,17 @@
+# 1.0.15
+1.0.15
+* iOS: Migrated iOS layer from CocoaPods to Swift Package Manager (SPM). The plugin now resolves the native Gigya SDK via SPM (`gigya-swift-sdk` 1.8.5+).
+* iOS: CocoaPods is still supported for existing projects (stub podspec retained). New projects should use SPM. See the README for migration instructions.
+* Android: Updated AGP to 8.3.2, Kotlin to 2.0.21, compileSdk/targetSdk to 35.
+* Android: Pinned native SDK dependencies to exact versions (sdk-core 7.4.1, sdk-auth 2.2.0, sdk-bio 2.2.0).
+* Updated minimum Dart SDK to 3.5.0 and flutter_lints to 5.0.0.
+* Enable ScreenSet WebView debugging automatically in debug builds (Android + iOS).
+* Updated minimum iOS deployment target to 15.0.
+* Example app: fix screenset name typo.
+
+**Migration note for iOS (CocoaPods users):**
+To use SPM (recommended), run `flutter config --enable-swift-package-manager`, remove the `gigya_flutter_plugin` pod entry from your `Podfile`, then run `pod install` and `flutter pub get`. CocoaPods continues to work without any changes if you prefer to migrate later.
+
 # 1.0.14
 1.0.14
 * Fix: Aligned cancellation error (Android/iOS).

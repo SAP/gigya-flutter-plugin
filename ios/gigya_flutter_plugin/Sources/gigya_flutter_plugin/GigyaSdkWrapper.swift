@@ -1,3 +1,5 @@
+import Flutter
+import UIKit
 import Gigya
 import GigyaAuth
 /**
@@ -478,7 +480,11 @@ public class GigyaSdkWrapper<T: GigyaAccountProtocol> :GigyaInstanceProtocol {
         }
         
         let parameters = arguments["parameters"] as? [String: Any] ?? [:]
-        
+
+        #if DEBUG
+        GigyaLogger.setDebugMode(to: true)
+        #endif
+
         //TODO missing onAfterValidation in SDK.
         sdk?.showScreenSet(
             with: screenSet,

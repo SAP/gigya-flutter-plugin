@@ -1,10 +1,10 @@
 name: gigya_flutter_plugin
 description: SAP Gigya Flutter plugin
-version: 1.0.14
+version: 1.0.15
 homepage: https://github.com/SAP/gigya-flutter-plugin
 
 environment:
-  sdk: ">=2.18.0 <4.0.0"
+  sdk: ">=3.5.0 <4.0.0"
   flutter: ">=3.3.0"
 
 dependencies:
@@ -13,7 +13,7 @@ dependencies:
   plugin_platform_interface: ^2.0.2
 
 dev_dependencies:
-  flutter_lints: ^2.0.0
+  flutter_lints: ^5.0.0
 
   flutter_test:
     sdk: flutter
@@ -26,7 +26,7 @@ flutter:
         package: com.sap.gigya_flutter_plugin
         pluginClass: GigyaFlutterPlugin
       ios:
-        pluginClass: GigyaFlutterPlugin
+        pluginClass: SwiftGigyaFlutterPlugin
 
 false_secrets:
   - example/android/app/src/main/res/values/strings.xml
