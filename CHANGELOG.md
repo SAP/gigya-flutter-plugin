@@ -1,5 +1,5 @@
-# 1.0.15
-1.0.15
+# 1.0.16
+1.0.16
 * iOS: Migrated iOS layer from CocoaPods to Swift Package Manager (SPM). The plugin now resolves the native Gigya SDK via SPM (`gigya-swift-sdk` 1.8.5+).
 * iOS: CocoaPods is still supported for existing projects (stub podspec retained). New projects should use SPM. See the README for migration instructions.
 * iOS: Updated Swift SDK to 1.8.8. If you use custom base URLs, add them to your site's Trusted Domains in the SAP CDC console.
