@@ -3,8 +3,8 @@ version '1.0.1'
 
 buildscript {
     ext {
-        kotlin_version = '1.8.0'
-        gradle_version = '7.4.2'
+        kotlin_version = '2.0.21'
+        gradle_version = '8.3.2'
     }
 
     repositories {
@@ -32,16 +32,16 @@ apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 
 android {
-    compileSdkVersion 33
+    compileSdkVersion 35
     namespace 'com.sap.gigya_flutter_plugin'
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = '1.8'
+        jvmTarget = '17'
     }
 
     sourceSets {
@@ -60,9 +60,9 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
     
     // Gigya SDK core implementation.
-    api 'com.sap.oss.gigya-android-sdk:sdk-core:7.+'
-    api 'com.sap.oss.gigya-android-sdk:sdk-auth:2.2.+'
-    api 'com.sap.oss.gigya-android-sdk:sdk-bio:2.1.+'
+    api 'com.sap.oss.gigya-android-sdk:sdk-core:7.5.0'
+    api 'com.sap.oss.gigya-android-sdk:sdk-auth:2.2.0'
+    api 'com.sap.oss.gigya-android-sdk:sdk-bio:2.2.0'
 
     api 'com.google.code.gson:gson:2.8.9'
 

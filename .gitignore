@@ -37,6 +37,14 @@ build/
 example/.flutter-plugins
 example/.flutter-plugins-dependencies
 
+# SPM build artifacts (plugin package)
+ios/gigya_flutter_plugin/.build/
+ios/gigya_flutter_plugin/Package.resolved
+
+# Internal session / planning docs (not for public repo)
+CLAUDE.md
+docs/
+
 
 
 

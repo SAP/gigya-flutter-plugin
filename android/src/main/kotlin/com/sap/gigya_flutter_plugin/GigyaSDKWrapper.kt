@@ -6,8 +6,10 @@ import android.content.pm.CapabilityParams
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
+import android.webkit.WebView
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
+import androidx.fragment.app.FragmentActivity
 import com.gigya.android.sdk.*
 import com.gigya.android.sdk.account.models.GigyaAccount
 import com.gigya.android.sdk.api.GigyaApiResponse
@@ -68,7 +70,7 @@ class GigyaSDKWrapper<T : GigyaAccount>(application: Application, accountObj: Cl
 
     private var resolverHelper: ResolverHelper = ResolverHelper()
 
-    private var activity: Activity? = null
+    private var activity: FragmentActivity? = null
 
     /**
      * Result needs to be tracked to avoid sending data over a closed method channnel.
@@ -91,7 +93,7 @@ class GigyaSDKWrapper<T : GigyaAccount>(application: Application, accountObj: Cl
         try {
             val pInfo: PackageInfo =
                 getPackageInfo(application.packageManager, application.packageName)
-            val version: String = pInfo.versionName
+            val version: String = pInfo.versionName ?: "unknown"
             val ref: IApiRequestFactory = Gigya.getContainer().get(IApiRequestFactory::class.java)
             ref.setSDK("flutter_${version}_android_${(Gigya.VERSION).lowercase(Locale.ENGLISH)}")
         } catch (e: PackageManager.NameNotFoundException) {
@@ -100,7 +102,7 @@ class GigyaSDKWrapper<T : GigyaAccount>(application: Application, accountObj: Cl
     }
 
     fun setActivity(activity: Activity?) {
-        this.activity = activity
+        this.activity = activity as? FragmentActivity
 
         // Set Passkey provider with weak reference to avoid memory leaks.
         sdk.setPasskeyAuthenticatorProvider(
@@ -821,6 +823,8 @@ class GigyaSDKWrapper<T : GigyaAccount>(application: Application, accountObj: Cl
         val parameters: MutableMap<String, Any> =
             arguments["parameters"] as MutableMap<String, Any>?
                 ?: mutableMapOf()
+
+        if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true)
 
         sdk.showScreenSet(screenSet, true, parameters, object : GigyaPluginCallback<T>() {
             override fun onError(event: GigyaPluginEvent?) {

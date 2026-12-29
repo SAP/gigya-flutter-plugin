@@ -1,6 +1,7 @@
 #
-# To learn more about a Podspec see http://guides.cocoapods.org/syntax/podspec.html.
-# Run `pod lib lint gigya_flutter_plugin.podspec` to validate before publishing.
+# This podspec exists for backwards compatibility with CocoaPods users.
+# The plugin has migrated to Swift Package Manager. New projects should use SPM.
+# See the README for migration instructions.
 #
 Pod::Spec.new do |s|
   s.name             = 'gigya_flutter_plugin'
@@ -13,13 +14,12 @@ Pod::Spec.new do |s|
   s.license          = { :file => '../LICENSE' }
   s.author           = { 'SAP' => 'ospo@sap.com' }
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
+  s.source_files     = 'gigya_flutter_plugin/Sources/gigya_flutter_plugin/**/*'
   s.dependency 'Flutter'
-  s.dependency 'Gigya', '>= 1.8.0'
+  s.dependency 'Gigya', '>= 1.8.5'
   s.dependency 'GigyaAuth', '>= 1.1.2'
-  s.platform = :ios, '13.0'
+  s.platform = :ios, '15.0'
 
-  # Flutter.framework does not contain a i386 slice.
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
   s.swift_version = '5.0'
 end

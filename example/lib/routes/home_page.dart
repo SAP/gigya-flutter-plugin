@@ -252,7 +252,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   void _showScreenSet() async {
-    const String screenSet = 'Default-RegsistrationLogin';
+    const String screenSet = 'Default-RegistrationLogin';
 
     try {
       screenSetSubscription = widget.sdk.showScreenSet(screenSet).listen(
